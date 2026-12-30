@@ -1,0 +1,30 @@
+{
+  "experience": "Hillview Hospital, Registered Nurse, August 2019 to Present\n- Care for up to 6 patients a shift on a surgical ward.\n- Record medication and vital signs in Epic.\n- Explain discharge plans to patients and families.\n- Show new nurses how the ward runs during their first month.\n- Noticed repeated late medication and suggested a new handover checklist, which the ward now uses.",
+  "job": "Clinical Training Specialist, health software company\nRequired: teaching clinical staff; electronic health records (Epic or Cerner); clear communication; bachelor's degree in nursing; project management\nPreferred: public speaking; travel",
+  "limits": "",
+  "result": {
+    "job_title": "Clinical Training Specialist",
+    "skills": [
+      {"name": "Epic", "type": "tool", "job": "Hillview Hospital", "evidence": ["Record medication and vital signs in Epic"], "limits": "Uses it, does not set it up"},
+      {"name": "Patient education", "type": "shown", "job": "Hillview Hospital", "evidence": ["Explain discharge plans to patients and families"], "limits": ""},
+      {"name": "Staff onboarding", "type": "broader", "job": "Hillview Hospital", "evidence": ["Show new nurses how the ward runs during their first month"], "limits": "One to one, not classes"},
+      {"name": "Process improvement", "type": "broader", "job": "Hillview Hospital", "evidence": ["suggested a new handover checklist, which the ward now uses"], "limits": "No result is recorded"}
+    ],
+    "requirements": [
+      {"name": "Teaching clinical staff", "priority": "must", "kind": "skill", "match": "direct", "evidence": ["Show new nurses how the ward runs during their first month"], "reason": "New nurses are clinical staff.", "shown_before": "partly"},
+      {"name": "Electronic health records (Epic or Cerner)", "priority": "must", "kind": "tool", "tools": ["Epic", "Cerner"], "match": "direct", "evidence": ["Record medication and vital signs in Epic"], "reason": "Uses Epic.", "shown_before": "clear"},
+      {"name": "Clear communication", "priority": "must", "kind": "skill", "match": "direct", "evidence": ["Explain discharge plans to patients and families"], "reason": "Explains medical plans to people without training.", "shown_before": "clear"},
+      {"name": "Bachelor's degree in nursing", "priority": "must", "kind": "degree", "match": "close", "evidence": ["Registered Nurse"], "reason": "Nurses can qualify without a bachelor's degree.", "shown_before": "no", "question": "Do you have a bachelor's degree in nursing?"},
+      {"name": "Project management", "priority": "must", "kind": "skill", "match": "ask", "evidence": ["suggested a new handover checklist"], "reason": "Suggested the change, but it does not say who ran it.", "shown_before": "no", "question": "Did you lead the rollout of the handover checklist? What did you plan or organize?"},
+      {"name": "Public speaking", "priority": "preferred", "kind": "skill", "match": "ask", "evidence": [], "reason": "Not described.", "shown_before": "no", "question": "Have you presented to a group, such as at a ward meeting?"}
+    ],
+    "lines": [
+      {"requirement": "Teaching clinical staff", "job": "Hillview Hospital", "text": "Teach new nurses how the ward runs during their first month.", "evidence": ["Show new nurses how the ward runs during their first month"]}
+    ],
+    "skills_list": [
+      {"name": "Staff training", "requirement": "Teaching clinical staff"},
+      {"name": "Epic", "requirement": "Electronic health records (Epic or Cerner)"},
+      {"name": "Cerner", "requirement": "Electronic health records (Epic or Cerner)"}
+    ]
+  }
+}

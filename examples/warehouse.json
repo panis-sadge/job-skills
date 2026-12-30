@@ -1,0 +1,43 @@
+{
+  "experience": "Lakeside Warehouse, Shift Supervisor, March 2021 to Present\n- Scheduled 14 pickers across two shifts and covered gaps when people called out.\n- Trained new starters on safe lifting and the handheld scanners.\n- Counted stock weekly in Excel and found the reasons for mismatches.\n- Looked at last year's orders to predict busy weeks and booked extra help early.\n- Changed the packing area layout after watching where people waited.\n\nCorner Market, Cashier, June 2018 to February 2021\n- Handled refunds and upset customers.\n- Closed the store and balanced the tills.",
+  "job": "Operations Coordinator, Brightway Logistics\n\nRequired:\n- Staff scheduling for a team of 10 or more\n- Demand forecasting\n- Inventory control\n- Process improvement experience\n- Microsoft Excel\n- Experience managing vendor relationships\n\nPreferred:\n- SAP\n- Employee onboarding and training\n- Customer service",
+  "limits": "Excel: comfortable with basic formulas, not macros.",
+  "result": {
+    "job_title": "Operations Coordinator, Brightway Logistics",
+    "skills": [
+      {"name": "Excel", "type": "tool", "job": "Lakeside Warehouse", "evidence": ["Counted stock weekly in Excel"], "limits": "Basic formulas, not macros"},
+      {"name": "Handheld scanners", "type": "tool", "job": "Lakeside Warehouse", "evidence": ["the handheld scanners"], "limits": ""},
+      {"name": "Staff scheduling", "type": "shown", "job": "Lakeside Warehouse", "evidence": ["Scheduled 14 pickers across two shifts"], "limits": ""},
+      {"name": "Training", "type": "shown", "job": "Lakeside Warehouse", "evidence": ["Trained new starters on safe lifting"], "limits": ""},
+      {"name": "Cash handling", "type": "shown", "job": "Corner Market", "evidence": ["balanced the tills"], "limits": "Store tills, not bookkeeping"},
+      {"name": "Inventory control", "type": "broader", "job": "Lakeside Warehouse", "evidence": ["Counted stock weekly in Excel and found the reasons for mismatches"], "limits": "Counting and checking, not purchasing"},
+      {"name": "Forecasting", "type": "broader", "job": "Lakeside Warehouse", "evidence": ["Looked at last year's orders to predict busy weeks"], "limits": "Busy weeks for staffing, not sales or product demand"},
+      {"name": "Process improvement", "type": "broader", "job": "Lakeside Warehouse", "evidence": ["Changed the packing area layout after watching where people waited"], "limits": "No result is recorded"},
+      {"name": "Customer service", "type": "broader", "job": "Corner Market", "evidence": ["Handled refunds and upset customers"], "limits": ""}
+    ],
+    "requirements": [
+      {"name": "Staff scheduling for a team of 10 or more", "priority": "must", "kind": "skill", "match": "direct", "evidence": ["Scheduled 14 pickers across two shifts"], "reason": "Scheduled 14 people, which is above the 10 asked for.", "shown_before": "clear"},
+      {"name": "Demand forecasting", "priority": "must", "kind": "skill", "match": "close", "evidence": ["Looked at last year's orders to predict busy weeks and booked extra help early"], "reason": "Predicted order volume, but to plan staff and not stock.", "shown_before": "no"},
+      {"name": "Inventory control", "priority": "must", "kind": "skill", "match": "direct", "evidence": ["Counted stock weekly in Excel and found the reasons for mismatches"], "reason": "Weekly counts and tracing mismatches are inventory control.", "shown_before": "partly"},
+      {"name": "Process improvement", "priority": "must", "kind": "skill", "match": "direct", "evidence": ["Changed the packing area layout after watching where people waited"], "reason": "Studied a delay and changed the layout.", "shown_before": "partly"},
+      {"name": "Microsoft Excel", "priority": "must", "kind": "tool", "tools": ["Excel"], "match": "direct", "evidence": ["Counted stock weekly in Excel"], "reason": "Named in the experience.", "shown_before": "clear"},
+      {"name": "Managing vendor relationships", "priority": "must", "kind": "skill", "match": "ask", "evidence": ["booked extra help early"], "reason": "Booking extra help may have meant working with a staffing agency, but the experience does not say so.", "shown_before": "no", "question": "When you booked extra help, did you deal with a staffing agency or other supplier? What did you handle with them?"},
+      {"name": "SAP", "priority": "preferred", "kind": "tool", "tools": ["SAP"], "match": "none", "evidence": [], "reason": "Not named in the experience.", "shown_before": "no"},
+      {"name": "Employee onboarding and training", "priority": "preferred", "kind": "skill", "match": "direct", "evidence": ["Trained new starters on safe lifting and the handheld scanners"], "reason": "Training new starters is onboarding.", "shown_before": "clear"},
+      {"name": "Customer service", "priority": "preferred", "kind": "skill", "match": "direct", "evidence": ["Handled refunds and upset customers"], "reason": "Directly described.", "shown_before": "clear"}
+    ],
+    "lines": [
+      {"requirement": "Demand forecasting", "job": "Lakeside Warehouse", "text": "Predicted busy weeks from the previous year's orders and booked extra staff early.", "evidence": ["Looked at last year's orders to predict busy weeks and booked extra help early"]},
+      {"requirement": "Inventory control", "job": "Lakeside Warehouse", "text": "Ran weekly inventory control in Excel, counting stock and tracing the reasons for mismatches.", "evidence": ["Counted stock weekly in Excel and found the reasons for mismatches"]},
+      {"requirement": "Process improvement", "job": "Lakeside Warehouse", "text": "Improved the packing process by studying where people waited and changing the layout.", "evidence": ["Changed the packing area layout after watching where people waited"]}
+    ],
+    "skills_list": [
+      {"name": "Staff scheduling", "requirement": "Staff scheduling for a team of 10 or more"},
+      {"name": "Inventory control", "requirement": "Inventory control"},
+      {"name": "Process improvement", "requirement": "Process improvement"},
+      {"name": "Microsoft Excel", "requirement": "Microsoft Excel"},
+      {"name": "Employee onboarding and training", "requirement": "Employee onboarding and training"},
+      {"name": "Customer service", "requirement": "Customer service"}
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Resume skill finder</title>
+<meta name="claude:search" content="A tool that finds the skills in a person's work experience and matches them to a job posting. You paste your experience and a posting; it lists skills with the words that support them, asks about uncertain ones, estimates how a resume might be screened and suggests resume lines to copy. White page with a bright green results band. Also called a resume tailoring or skills matching tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef7f1);--soft:light-dark(#53555e,#a9b9b0);--mist:light-dark(#eafaf2,#10251a);--line:light-dark(#cfd8d3,#2b4336);--act:light-dark(#007a48,#3ddc97);--on:light-dark(#fff,#07130d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);margin:36px 0 10px}h2{font-size:26px;margin:48px 0 6px}h3{font-size:16px;margin:0 0 2px}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}
+.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}.wide{grid-column:1/-1}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:10px 12px}
+textarea{resize:vertical;min-height:210px}.q textarea{min-height:76px}
+button,.file{font:600 16px Inter,sans-serif;min-height:44px;padding:9px 18px;border-radius:6px;border:1px solid var(--act);background:none;color:var(--act);cursor:pointer;display:inline-flex;align-items:center}
+button.go{background:var(--act);color:var(--on)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}.file:focus-within{outline:3px solid var(--act)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.file input{position:absolute;opacity:0;width:1px;height:1px}
+.under{margin-top:8px}#status{margin:14px 0 0;min-height:1.6em}
+.band{background:#00a862;color:#07130d;margin-top:30px;padding:28px 0}.band p{margin:0}
+.score{display:flex;flex-wrap:wrap;gap:14px 56px;align-items:end;margin-bottom:12px}.big{font-size:clamp(38px,7vw,68px)}
+ul.p{list-style:none;padding:0;margin:14px 0 0}ul.p>li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4px 28px}
+q{background:var(--mist);padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.tag{font-size:14px;color:var(--soft)}
+.q{background:var(--mist);padding:18px;margin-top:14px;border-radius:6px}.out{border-top:1px solid var(--line);padding:12px 0}
+details{margin-top:28px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}footer.w{margin:56px auto 40px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:720px){.in,ul.p>li{grid-template-columns:minmax(0,1fr)}textarea{min-height:170px}}
+</style></head><body>
+<main>
+<div class="w">
+<h1>Find the skills in your work experience</h1>
+<p>Paste what you did at each job. Add a job posting to see which of its skills you can truly show, and how to word them.</p>
+<div class="in">
+<div><label for="exp">Your work experience</label><textarea id="exp"></textarea>
+<div class="row under"><span class="file"><input type="file" id="file" accept=".txt,.md,text/plain" aria-label="Open a text file"><span>Open a text file</span></span><span class="tag">For PDF or Word, copy and paste the text.</span></div></div>
+<div><label for="job">Job posting (optional)</label><textarea id="job"></textarea></div>
+<div class="wide"><label for="limits">Limits to respect (optional)</label><input type="text" id="limits" placeholder="Such as: basic SQL only, never managed people"></div>
+</div>
+<div class="row" style="margin-top:18px"><button class="go" id="go">Find my skills</button><button id="stop" hidden>Stop</button><button id="clear">Clear and start mine</button></div>
+<p id="status" role="status"></p>
+</div>
+<div id="results"></div>
+<footer class="w soft">Your text goes to Claude for analysis and uses your own Claude usage. This page does not save it. Estimates are guesses: employers do not share how they screen.</footer>
+</main>
+<script type="application/json" id="rules">/*RULES*/</script>
+<script type="application/json" id="sample">/*SAMPLE*/</script>
+<script type="module">
+/*CHECK*/
+
+const $ = id => document.getElementById(id);
+const data = id => JSON.parse($(id).textContent);
+const { rules, format } = data('rules');
+let ctl = null;
+let state = { exp: '', job: '', limits: '', answers: [], drafts: {}, raw: null, used: null, sample: false };
+
+// Page text is always set as text, never as HTML.
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(k => k != null && k !== ''));
+  return n;
+};
+const quotes = ev => el('div', {}, ...ev.flatMap((q, i) => [i ? ' ' : '', el('q', {}, String(q))]));
+const copyBtn = (label, text) => {
+  const b = el('button', { type: 'button' }, label);
+  b.onclick = () => navigator.clipboard.writeText(text)
+    .then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Select the text to copy it'; })
+    .finally(() => setTimeout(() => { b.textContent = label; }, 2000));
+  return b;
+};
+const section = (title, note, ...kids) => el('section', {}, el('h2', {}, title), note && el('p', { className: 'soft' }, note), ...kids);
+const withAnswers = (exp, answers) => answers.length ? `${exp}\n\nConfirmed by the person:\n${answers.map(a => `- ${a.requirement}: ${a.answer}`).join('\n')}` : exp;
+
+function render() {
+  const box = $('results'); box.replaceChildren();
+  if (!state.raw) return;
+  const full = withAnswers(state.used.exp, state.answers);
+  const s = checkSkills(full, state.raw.skills);
+  const m = state.raw.requirements ? checkMatch(full, state.raw) : null;
+  const w = el('div', { className: 'w' });
+
+  if (m) {
+    const need = m.before.of;
+    box.append(el('div', { className: 'band' }, el('div', { className: 'w' },
+      el('div', { className: 'score' },
+        el('div', {}, el('p', {}, 'Estimate now'), el('div', { className: 'big' }, m.before.label)),
+        el('div', {}, el('p', {}, 'With the lines below'), el('div', { className: 'big' }, m.after.label))),
+      el('p', {}, need ? `${state.sample ? 'Sample person. ' : ''}Clearly shows ${m.after.met} of ${need} likely must-haves with the changes, up from ${m.before.met}.` : 'The posting did not list enough requirements to estimate.'))));
+    if (m.questions.length) {
+      w.append(section('Questions for you', 'These would be a big assumption, so they are left out until you confirm them. Say what you did, or leave it blank.',
+        ...m.questions.map((q, i) => {
+          const t = el('textarea', { id: 'a' + i, value: state.drafts[q.requirement] || '' });
+          t.oninput = () => { state.drafts[q.requirement] = t.value; };
+          return el('div', { className: 'q' }, el('label', { htmlFor: 'a' + i }, q.question), el('p', { className: 'tag' }, 'For: ' + q.requirement), t);
+        }),
+        (() => { const b = el('button', { className: 'go', style: 'margin-top:14px' }, 'Update with my answers'); b.onclick = answer; b.id = 'update'; return b; })()));
+    }
+    if (m.lines.length) {
+      w.append(section('Resume lines to use', 'Read each one and change anything that is not quite right.',
+        ...m.lines.map(l => {
+          const r = m.requirements.find(x => x.name === l.requirement);
+          return el('div', { className: 'out' }, el('p', {}, l.text), el('p', { className: 'tag' }, `${l.job ? l.job + '. ' : ''}Shows: ${l.requirement} (${r.match} match)`), quotes(l.evidence));
+        }),
+        el('div', { className: 'row' }, copyBtn('Copy all lines', m.lines.map(l => '- ' + l.text).join('\n')))));
+    }
+    if (m.skills_list.length) w.append(section('Skills section', '', el('p', {}, m.skills_list.join(', ')), copyBtn('Copy skills', m.skills_list.join(', '))));
+    const words = { direct: 'You can show this', close: 'Close match', ask: 'Needs your answer', none: 'Gap' };
+    w.append(section('What the job asks for', m.job_title ? String(m.job_title) : '', el('ul', { className: 'p' },
+      ...m.requirements.map(r => el('li', {},
+        el('div', {}, el('h3', {}, r.name), el('div', { className: 'tag' }, `${words[r.match]}. ${r.priority === 'must' ? 'Likely must-have' : 'Preferred'}`)),
+        el('div', {}, r.reason && el('div', {}, String(r.reason)), r.evidence.length ? quotes(r.evidence) : ''))))));
+  }
+
+  const names = { tool: 'Tools', shown: 'Skills you describe', broader: 'Broader skills your work shows' };
+  const groups = Object.keys(names).map(t => [t, s.skills.filter(k => (names[k.type] ? k.type : 'shown') === t)]).filter(g => g[1].length);
+  w.append(section(`${s.skills.length} skills in your experience`, `${state.sample && !m ? 'Sample person. ' : ''}Each one shows the words that support it.`,
+    ...groups.map(([t, ks]) => el('div', { style: 'margin-top:26px' }, el('h3', {}, names[t]), el('ul', { className: 'p' },
+      ...ks.map(k => el('li', {}, el('div', {}, el('strong', {}, k.name), k.job ? el('div', { className: 'tag' }, String(k.job)) : ''),
+        el('div', {}, quotes(k.evidence), k.limits ? el('div', { className: 'tag' }, 'Limit: ' + k.limits) : '')))))),
+    s.skills.length ? copyBtn('Copy skill list', s.skills.map(k => k.name).join(', ')) : ''));
+
+  const removed = [...s.removed, ...(m ? m.removed : [])];
+  if (removed.length) w.append(el('details', {}, el('summary', {}, `${removed.length} left out by the evidence check`),
+    el('ul', {}, ...removed.map(r => el('li', {}, `${r.item}: ${r.why}`)))));
+  box.append(w);
+}
+
+const errors = {
+  not_granted: 'This page needs your permission to ask Claude. Reload the page to be asked again.',
+  sampling_disabled: 'Claude is not available for this account.', session_expired: 'Sign in to Claude again, then try once more.',
+  rate_limited: 'You have reached a usage limit for now. Try again later.', prompt_too_large: 'That is too much text. Shorten the experience or the posting.',
+  invalid_json: 'The answer came back incomplete. Try again, or use a shorter posting.', refused: 'Claude could not work with this text.',
+};
+const busy = on => { for (const b of ['go', 'clear', 'update']) if ($(b)) $(b).disabled = on; $('stop').hidden = !on; };
+const say = t => { $('status').textContent = t; };
+
+function prompt(task, exp, job, limits, skills) {
+  const block = (name, text) => text ? `<${name}>\n${text}\n</${name}>\n\n` : '';
+  return `${rules}\n\n${format}\n\n# Task\n\n${task}\nUse only the text in the blocks below as material. Reply with only the JSON object.\n\n`
+    + block('experience', exp) + block('limits_from_the_person', limits) + block('job_posting', job) + block('skills_found', skills && JSON.stringify(skills));
+}
+
+async function run(answers) {
+  const again = !!answers;
+  const input = again ? state.used : { exp: $('exp').value.trim(), job: $('job').value.trim(), limits: $('limits').value.trim() };
+  if (!input.exp) { say('Paste your work experience first.'); $('exp').focus(); return; }
+  busy(true); say('Connecting to Claude...');
+  ctl = new AbortController(); const { signal } = ctl;
+  try {
+    const sample = await window.claude?.use?.('sample');
+    if (!sample) { say('Claude is not available in this view. Open this page on claude.ai while signed in.'); return; }
+    if (signal.aborted) { say('Stopped.'); return; }
+    const ask = (p, words) => { say(words); return sample.json(p, { signal }); };
+    const full = withAnswers(input.exp, answers || []);
+    const found = await ask(prompt('Build the skill list only: section 1 of the rules. Keep it to the 25 most useful skills.', full, '', input.limits), 'Reading your experience. This can take a minute...');
+    if (!Array.isArray(found?.skills)) throw { code: 'invalid_json' };
+    let raw = { skills: found.skills };
+    if (input.job) {
+      const match = await ask(prompt('The skill list is already done, so leave "skills" out. Do sections 2 to 5 of the rules: requirements, lines and skills_list. Do not include an estimate.', full, input.job, input.limits, found.skills), 'Matching your experience to the job...');
+      if (!Array.isArray(match?.requirements)) throw { code: 'invalid_json' };
+      raw = { ...match, skills: found.skills };
+    }
+    // Save results only once every step has worked, so a failure keeps the last good ones.
+    Object.assign(state, { raw, used: input, answers: answers || [], drafts: {}, sample: false });
+    render(); say(input.job ? 'Done. Read every line before you use it.' : 'Done. Add a job posting to match these to a job.');
+    $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  } catch (e) {
+    say(e?.code === 'cancelled' ? 'Stopped.' : errors[e?.code] || 'Something went wrong. Try again in a moment.');
+  } finally { busy(false); }
+}
+
+function answer() {
+  const got = Object.entries(state.drafts).filter(([, a]) => a.trim()).map(([requirement, a]) => ({ requirement, answer: a.trim() }));
+  if (!got.length) { say('Answer at least one question first.'); $('a0')?.focus(); $('status').scrollIntoView({ block: 'center' }); return; }
+  $('status').scrollIntoView({ block: 'center' });
+  run([...state.answers.filter(o => !got.some(g => g.requirement === o.requirement)), ...got]);
+}
+
+for (const id of ['exp', 'job', 'limits']) $(id).addEventListener('input', () => { state[id] = $(id).value; });
+$('go').onclick = () => run();
+$('stop').onclick = () => ctl?.abort();
+$('clear').onclick = () => {
+  state = { exp: '', job: '', limits: '', answers: [], drafts: {}, raw: null, used: null, sample: false };
+  for (const id of ['exp', 'job', 'limits']) $(id).value = '';
+  render(); say(''); $('exp').focus();
+};
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  if (!/\.(txt|md)$/i.test(f.name) || f.size > 200000) { say('Choose a text file under 200 KB. For PDF or Word, copy and paste the text.'); return; }
+  $('exp').value = state.exp = await f.text(); say('File added.');
+};
+
+function start(saved) {
+  if (saved?.exp != null) state = { ...state, ...saved };
+  else {
+    const s = data('sample');
+    Object.assign(state, { exp: s.experience, job: s.job, limits: s.limits, raw: s.result, sample: true, used: { exp: s.experience, job: s.job, limits: s.limits } });
+    say('This is a made-up example. Clear it to use your own experience.');
+  }
+  for (const id of ['exp', 'job', 'limits']) $(id).value = state[id];
+  render();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => state);
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+</script>
+</body></html>

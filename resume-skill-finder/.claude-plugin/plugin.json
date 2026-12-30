@@ -1,0 +1,5 @@
+{
+  "name": "resume-skill-finder",
+  "version": "1.0.0",
+  "description": "Finds the skills a person's work experience supports, matches them to a job posting, and suggests resume lines backed by evidence."
+}
