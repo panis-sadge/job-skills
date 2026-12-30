@@ -1,0 +1,52 @@
+[
+  {
+    "id": "medication-records",
+    "title": "Giving and recording medication on a ward",
+    "kind": "process",
+    "learned": "2026-12-30",
+    "summary": "A nurse gives medication from a prescriber's order, checks it at set points, and records each dose. The medication administration record (MAR), often electronic, is the shared record of what was given.",
+    "how_it_works": ["The prescriber writes the order, and the pharmacy checks and supplies it.", "The nurse checks that the order is complete and suits the patient.", "The nurse confirms the patient with two identifiers, and checks the drug, dose, route and time.", "The nurse gives the medication.", "The nurse records the drug, dose, route, time and response in the MAR."],
+    "works_with": ["Prescribers: questions about an order go back to them", "Pharmacy: checks and supplies the medication", "Electronic health record: holds the order and the MAR"],
+    "steps": [
+      {"id": "mar", "skill": "Medication administration records (MAR)", "part_of": "recording medication for patients on a ward", "frequency": "always", "why": "The MAR is where a ward records each dose, so recording medication means keeping it.", "sources": ["s1", "s2"]},
+      {"id": "identify", "skill": "Patient identification", "part_of": "giving medication", "frequency": "always", "why": "National safety goals require two identifiers each time medication is given.", "sources": ["s1", "s2"]},
+      {"id": "barcode", "skill": "Barcode medication scanning", "part_of": "giving medication", "frequency": "sometimes", "why": "It depends on the hospital's equipment.", "sources": ["s1"]}
+    ],
+    "employer_terms": ["eMAR", "medication administration", "BCMA", "five rights"],
+    "not_included": ["Prescribing", "Dispensing from a pharmacy", "Setting up the health record software"],
+    "interview": [
+      {"question": "How do you make sure the right patient gets the right medication?", "answer": "Check two identifiers, such as name and date of birth, against the armband and the MAR. Then check drug, dose, route and time. Room number is not an identifier."},
+      {"question": "What do you record after giving a dose?", "answer": "The drug, dose, route, time and how the patient responded."},
+      {"question": "Why not clear up an unclear order yourself?", "answer": "The prescriber is responsible for the order. A guess can cause harm, so the nurse contacts them before giving anything."}
+    ],
+    "sources": [
+      {"id": "s1", "title": "OpenStax, Clinical Nursing Skills 11.1", "url": "https://openstax.org/books/clinical-nursing-skills/pages/11-1-rights-of-medication-administration", "type": "trade"},
+      {"id": "s2", "title": "Medication error case review, PubMed Central", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4123800/", "type": "trade"}
+    ]
+  },
+  {
+    "id": "stock-counting",
+    "title": "Counting stock and tracing differences",
+    "kind": "process",
+    "learned": "2026-12-30",
+    "summary": "Staff count what is on the shelf, compare it with the stock record, find out why the two differ, and have the record corrected. Counting small groups on a schedule is called cycle counting.",
+    "how_it_works": ["Finish or pause receipts, picks and transfers so the record is current.", "Count the items in the chosen locations.", "Compare the count with the record.", "Look for the cause of each difference, such as a missed receipt, a wrong pick or a data entry error.", "Review the difference and correct the record."],
+    "works_with": ["Warehouse or inventory system, or a spreadsheet: holds the expected quantity", "Receiving and picking staff: their records explain many differences", "Supervisor: often approves corrections"],
+    "steps": [
+      {"id": "reconcile", "skill": "Inventory reconciliation", "part_of": "counting stock and finding the reasons for mismatches", "frequency": "always", "why": "A mismatch only appears when the count is compared with a record.", "sources": ["s1", "s2"]},
+      {"id": "cycle", "skill": "Cycle counting", "part_of": "regular stock counts", "frequency": "usually", "why": "Regular counts often cover a section at a time, but some teams count everything.", "sources": ["s1", "s2"]},
+      {"id": "adjust", "skill": "Inventory adjustments", "part_of": "regular stock counts", "frequency": "usually", "why": "The record has to be corrected, but someone else may approve or enter it.", "sources": ["s1"]}
+    ],
+    "employer_terms": ["cycle count", "inventory accuracy", "stock audit", "shrink"],
+    "not_included": ["Buying stock", "Setting reorder levels", "Running a warehouse management system"],
+    "interview": [
+      {"question": "How do you handle a count that does not match?", "answer": "Check that nothing was still being received or picked, count again, then trace recent receipts, picks and transfers before the record is corrected."},
+      {"question": "Why count weekly and not once a year?", "answer": "Small regular counts disrupt less and find causes while they can still be traced."},
+      {"question": "How is accuracy measured?", "answer": "Take the differences as a share of total stock and subtract that from 100 percent."}
+    ],
+    "sources": [
+      {"id": "s1", "title": "Microsoft Learn, Cycle counting", "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/cycle-counting", "type": "maker"},
+      {"id": "s2", "title": "Shopify, Cycle counting", "url": "https://www.shopify.com/blog/cycle-count", "type": "trade"}
+    ]
+  }
+]

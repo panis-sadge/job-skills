@@ -11,26 +11,26 @@ Turns work experience into a list of skills with evidence, then matches them to 
 
 Read `references/rules.md` for how to infer and match skills, and `references/format.md` for the answer format.
 
-You need the person's work experience, pasted or as a resume. A job posting is optional. Also use any limits they give, such as "basic SQL only". If the experience is thin, ask for more about what they did day to day, because the list can only be as good as the input.
+You need the person's work experience, pasted or as a resume. A job posting is optional. If the experience-learner skill is installed, use its checked field notes too. Also use any limits they give, such as "basic SQL only". If the experience is thin, ask for more about what they did day to day, because the list can only be as good as the input.
 
 ## Steps
 
 1. Build the skill list from the experience.
 2. If there is a posting, list its must-haves and other requested skills. Search the skill list, then the full experience again, for each one.
-3. Mark each one direct, close, ask or none, and draft resume lines.
+3. Mark each one direct, implied, close, ask or none, and draft resume lines.
 4. Save the experience exactly as given to a text file and your answer to a JSON file, then run the check:
 
    ```
-   node scripts/check.mjs experience.txt match.json
+   node scripts/check.mjs experience.txt match.json notes.json
    ```
 
-   Use only what the check keeps. Look at everything in `removed`. If the evidence was copied wrong, fix it and run the check again. If you cannot run code, do the checks in section 6 of the rules by hand.
+   The notes file is optional. Without it, nothing can be marked implied. Use only what the check keeps. Look at everything in `removed`. If the evidence was copied wrong, fix it and run the check again. If you cannot run code, do the checks in section 6 of the rules by hand.
 5. Ask the questions the check returns, together and in plain words. When the person confirms something, add their answer to the end of the experience file under "Confirmed by the person:", then match again. Without an answer, leave the skill out.
 
 ## What to show
 
 - The estimated screening label before and after, called an estimate
-- Skills added, each with its evidence and whether it is direct or close
+- Skills added, each with its evidence and whether it is direct, implied or close. For implied, name the step and its sources
 - Questions for the person
 - Real gaps
 - The resume lines and skills list, ready to copy

@@ -33,13 +33,16 @@ Look for each one on the skill list. If it is not there, search the full experie
 | Match | Meaning | Action |
 |---|---|---|
 | direct | The experience states it, or the work clearly is it | Add it in the job's wording |
+| implied | A field note shows the stated work cannot be done without it | Add it in a work line, worded as the real work. Never list it in the skills list |
 | close | Same kind of work, but a different setting, scale or name | Add it only if the job asks for it and the resume does not already show it clearly. Describe the real work and do not claim the job's exact term as if it were identical |
 | ask | It would need an assumption about work the experience does not describe | Ask one specific question. Leave it off until the person confirms |
 | none | No related work | List it as a gap. Never add it |
 
+Use implied only when a field note from the Experience Learner marks the step "always", with sources, for the same work the person states. Name the note and the step. The test: could someone truthfully write that line without having done this? If yes, it is not implied. Without a field note, use close or ask.
+
 How to choose between close and ask: if every part of the claim can be pointed to in the experience, it is close. If any part has to be assumed, it is ask.
 
-Always use ask or none, never close, for:
+Always use ask or none, never close or implied, for:
 
 - a named tool the experience does not name
 - licenses, certificates and degrees
@@ -58,7 +61,7 @@ Results and numbers are used only if the experience states them. Never estimate 
 
 ## 5. Estimate the screening label
 
-Look only at the must-haves. Clearly shown counts 1, partly shown or close counts a half, and ask or none counts 0. Divide by the number of must-haves.
+Look only at the must-haves. Clearly shown counts 1, partly shown, implied or close counts a half, and ask or none counts 0. Divide by the number of must-haves.
 
 | Share | Estimate |
 |---|---|
@@ -74,7 +77,7 @@ Always call this an estimate. Employers choose their own requirements and weight
 ## 6. Check before finishing
 
 1. Every piece of evidence is copied exactly from the experience.
-2. Nothing marked ask or none is in a resume line or the skills list.
+2. Nothing marked ask or none is in a resume line or the skills list, and every implied match names a field note and an always step.
 3. Every number in a line is in its evidence.
 4. The person's limits were followed.
 5. The person can see each added skill with its evidence before the resume is sent.

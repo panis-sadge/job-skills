@@ -18,7 +18,9 @@ For the job match, add:
     "priority": "must | preferred",
     "kind": "skill | tool | license | degree | years | level | management",
     "tools": ["for kind tool only: each tool name that would satisfy it"],
-    "match": "direct | close | ask | none",
+    "match": "direct | implied | close | ask | none",
+    "note": "for implied only: the field note id",
+    "step": "for implied only: the step id in that note",
     "evidence": ["exact words from the experience"],
     "reason": "one short sentence on why this match was chosen",
     "shown_before": "clear | partly | no",
@@ -35,5 +37,5 @@ For the job match, add:
 ```
 
 - `shown_before` says how clearly the current resume shows the requirement. If there is no separate resume, judge the experience text itself.
-- Write a line for each direct or close match that is not already `clear`. A line may also improve a clear one.
+- Write a line for each direct, implied or close match that is not already `clear`. A line may also improve a clear one.
 - Put only direct matches in `skills_list`.

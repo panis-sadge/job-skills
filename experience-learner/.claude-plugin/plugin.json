@@ -1,0 +1,5 @@
+{
+  "name": "experience-learner",
+  "version": "1.0.0",
+  "description": "Reads a person's work experience, decides what to study, learns how that work is done, and infers the skills that follow, each backed by sources."
+}

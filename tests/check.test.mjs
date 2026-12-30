@@ -57,6 +57,17 @@ test('a close match counts half, needs a line, and stays out of the skills list'
   assert.equal(checkMatch(EXP, { requirements: [c] }).after.share, 0);
   assert.equal(checkMatch(EXP, { requirements: [{ ...c, shown_before: 'clear' }], lines: [line()] }).lines.length, 0);
 });
+const NOTE = { id: 'n', steps: [{ id: 'a', frequency: 'always', sources: ['1', '2'] }, { id: 'u', frequency: 'usually', sources: ['1', '2'] }, { id: 'one', frequency: 'always', sources: ['1'] }],
+  sources: [{ id: '1', type: 'maker', url: 'https://docs.example.com/x' }, { id: '2', type: 'other', url: 'https://example.org/y' }] };
+test('an implied match needs a proven always step, and counts half', () => {
+  const c = req({ match: 'implied', note: 'n', step: 'a' }), run = (r, notes = [NOTE]) => checkMatch(EXP, { requirements: [r], lines: [line()], skills_list: ['Forecasting'] }, notes);
+  const ok = run(c);
+  assert.equal(ok.requirements[0].match, 'implied'); assert.equal(ok.after.share, 50); assert.equal(ok.lines.length, 1); assert.equal(ok.skills_list.length, 0);
+  for (const r of [run(c, []), run({ ...c, step: 'u' }), run({ ...c, step: 'one' }), run({ ...c, step: undefined }), run({ ...c, kind: 'tool', name: 'SAP' }), run({ ...c, kind: 'license' })]) {
+    assert.equal(r.requirements[0].match, 'ask'); assert.equal(r.lines.length, 0); assert.equal(r.questions.length, 1);
+  }
+  assert.equal(run({ ...c, evidence: ['built forecasting models'] }).requirements[0].match, 'none');
+});
 test('a number that is not in the evidence removes the line', () => {
   const r = checkMatch(EXP, { requirements: [req()], lines: [line({ text: 'Forecast busy weeks, cutting overtime 20%' })] });
   assert.equal(r.lines.length, 0); assert.match(r.removed[0].why, /20/);

@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {"job": "Lakeside Warehouse, Shift Supervisor", "line": "Counted stock weekly in Excel and found the reasons for mismatches", "notes": ["stock-counting"],
+      "implied": [{"skill": "Inventory reconciliation", "kind": "skill", "note": "stock-counting", "step": "reconcile", "say": "Reconciled weekly stock counts with records and found the reasons for mismatches"}],
+      "confirm": [{"skill": "Cycle counting", "note": "stock-counting", "step": "cycle", "question": "Did you count one section at a time?"}, {"skill": "Inventory adjustments", "note": "stock-counting", "step": "adjust", "question": "Did you correct the stock record yourself?"}]}
+  ],
+  "limits_to_review": [],
+  "queue": ["Shift scheduling", "Safe lifting training", "Seasonal staffing"]
+}

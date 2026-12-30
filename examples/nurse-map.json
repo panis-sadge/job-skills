@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {"job": "Hillview Hospital, Registered Nurse", "line": "Record medication and vital signs in Epic", "notes": ["medication-records"],
+      "implied": [{"skill": "Medication administration records (MAR)", "kind": "skill", "note": "medication-records", "step": "mar", "say": "Keep medication administration records in Epic"}],
+      "confirm": [{"skill": "Patient identification", "note": "medication-records", "step": "identify", "question": "Do you give the medication yourself, as well as record it?"}]}
+  ],
+  "limits_to_review": [],
+  "queue": ["Surgical ward care", "Discharge planning", "Nurse handover"]
+}
