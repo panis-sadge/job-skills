@@ -51,7 +51,7 @@ Results and numbers are used only if the experience states them. Never estimate 
 ## 4. Write the changes
 
 - Write one resume line for each skill that is added. Name the skill, then the real work that shows it.
-- Each line must be true if read alone. Do not make a part of the work sound like all of it, or a team's result sound like one person's.
+- Each line must be true if read alone. Do not add a purpose, cause or result that the experience does not state. Do not make a part of the work sound like all of it, or a team's result sound like one person's.
 - Use the job's exact term once or twice, not more.
 - Every added skill appears in a work line, not only in the skills list.
 - Do not copy sentences from the posting. Never use hidden text.

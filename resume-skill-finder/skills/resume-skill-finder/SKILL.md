@@ -24,7 +24,7 @@ You need the person's work experience, pasted or as a resume. A job posting is o
    node scripts/check.mjs experience.txt match.json
    ```
 
-   Use only what the check keeps. Look at everything in `removed`. If the evidence was copied wrong, fix it and run the check again. If you cannot run code, do the six checks in section 6 of the rules by hand.
+   Use only what the check keeps. Look at everything in `removed`. If the evidence was copied wrong, fix it and run the check again. If you cannot run code, do the checks in section 6 of the rules by hand.
 5. Ask the questions the check returns, together and in plain words. When the person confirms something, add their answer to the end of the experience file under "Confirmed by the person:", then match again. Without an answer, leave the skill out.
 
 ## What to show
