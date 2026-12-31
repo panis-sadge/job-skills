@@ -1,0 +1,1081 @@
+{
+ "products": [
+  {
+   "id": "greenhouse",
+   "name": "Greenhouse",
+   "aliases": [
+    "Greenhouse Recruiting"
+   ],
+   "maker": "Greenhouse Software",
+   "field": "Applicant tracking system",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "pipeline",
+     "side": "recruiter",
+     "name": "Moving candidates through interview stages",
+     "steps": [
+      "Open the candidate's profile",
+      "See progress in each interview stage",
+      "Move the candidate to another stage",
+      "Schedule interviews and send confirmations",
+      "Assign scorecards and read the ones submitted"
+     ],
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Using the new candidate profile",
+     "url": "https://support.greenhouse.io/hc/en-us/articles/11957068130971-Using-the-new-candidate-profile",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "ashby",
+   "name": "Ashby",
+   "aliases": [
+    "AshbyHQ"
+   ],
+   "maker": "Ashby",
+   "field": "Applicant tracking system",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "pipeline",
+     "side": "recruiter",
+     "name": "Moving candidates through interview stages",
+     "steps": [
+      "Open the candidate's profile",
+      "See the stages the candidate has passed through",
+      "Change the candidate's stage",
+      "Create an interview activity and schedule it",
+      "Request, submit and read interview feedback"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Candidate Profile",
+     "url": "https://docs.ashbyhq.com/candidate-profile",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Manually Scheduling Interviews",
+     "url": "https://docs.ashbyhq.com/manually-scheduling-interviews",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "dynamics-wms",
+   "name": "Dynamics 365 Supply Chain Management",
+   "aliases": [
+    "Dynamics 365"
+   ],
+   "maker": "Microsoft",
+   "field": "Warehouse management system",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "count-review",
+     "side": "warehouse staff",
+     "name": "Reviewing cycle count differences",
+     "steps": [
+      "Open counts that differ from the record",
+      "Review each difference",
+      "Accept or reject the counted value"
+     ],
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Cycle counting",
+     "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/cycle-counting",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "oracle-wms",
+   "name": "Oracle Warehouse Management",
+   "aliases": [
+    "Oracle WMS"
+   ],
+   "maker": "Oracle",
+   "field": "Warehouse management system",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "count-review",
+     "side": "warehouse staff",
+     "name": "Reviewing cycle count differences",
+     "steps": [
+      "Open the adjustment records from a count",
+      "Review the difference for each item",
+      "Approve or reject the adjustment",
+      "A rejected item is counted again"
+     ],
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Approve or Reject Cycle Count Adjustment Records",
+     "url": "https://docs.oracle.com/en/cloud/saas/warehouse-management/26c/owmol/approve-or-reject-cycle-count-adjustment-records-at-the-detail-level.html",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "applovin-ads",
+   "name": "AppLovin",
+   "aliases": [
+    "Axon",
+    "AppDiscovery"
+   ],
+   "maker": "AppLovin",
+   "field": "Mobile ad platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "campaign",
+     "side": "advertiser",
+     "name": "Setting up and changing ad campaigns",
+     "steps": [
+      "Create a campaign for an app",
+      "Choose the goal the campaign optimizes toward",
+      "Choose the countries",
+      "Add video, image and HTML ads in creative sets",
+      "Change settings, or pause and restart, while it runs"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Setting up your app campaign",
+     "url": "https://applovin.com/en/resources/setting-up-campaign-apps",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Campaign Management API",
+     "url": "https://support.applovin.com/en/growth/promoting-your-apps/api/axon-campaign-management-api",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "amazon-dsp",
+   "name": "Amazon DSP",
+   "aliases": [
+    "Amazon Ads DSP"
+   ],
+   "maker": "Amazon",
+   "field": "Demand-side platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "campaign",
+     "side": "advertiser",
+     "name": "Setting up and changing ad campaigns",
+     "steps": [
+      "Create a campaign and its ad groups",
+      "Set targets, bids and budgets",
+      "Add ads, including video, to ad groups",
+      "Change audiences, bids and budgets using performance reports"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Amazon DSP campaign and creative APIs",
+     "url": "https://advertising.amazon.com/resources/whats-new/amazon-dsp-campaign-and-creative-api-are-now-available",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "What is a demand-side platform?",
+     "url": "https://advertising.amazon.com/library/guides/demand-side-platform",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "dv360",
+   "name": "Display & Video 360",
+   "aliases": [
+    "DV360",
+    "DV 360",
+    "GV360",
+    "Display and Video 360"
+   ],
+   "maker": "Google",
+   "field": "Demand-side platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "campaign",
+     "side": "advertiser",
+     "name": "Setting up and changing ad campaigns",
+     "steps": [
+      "Create a campaign and an insertion order",
+      "Add line items, including video",
+      "Set the bid, budget, dates and targeting on each line item",
+      "Assign ads to the line item",
+      "Activate or pause it"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Create a line item",
+     "url": "https://support.google.com/displayvideo/answer/2891312?hl=en",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Assign creatives to a line item",
+     "url": "https://support.google.com/displayvideo/answer/2696848?hl=en",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "the-trade-desk",
+   "name": "The Trade Desk",
+   "aliases": [
+    "TTD",
+    "Kokai"
+   ],
+   "maker": "The Trade Desk",
+   "field": "Demand-side platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "campaign",
+     "side": "advertiser",
+     "name": "Setting up and changing ad campaigns",
+     "steps": [
+      "Create a campaign, often from a template or a copy",
+      "Add ad groups with audiences and bids",
+      "Set places, pacing and publisher lists",
+      "Assign approved ads to ad groups",
+      "Change settings one at a time or in bulk"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "A trader's guide to efficient campaign management",
+     "url": "https://www.thetradedesk.com/resources/traders-guide-to-efficient-campaign-management",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Kokai's latest features",
+     "url": "https://www.thetradedesk.com/resources/power-better-workflows-with-kokais-latest-features",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "applovin-max",
+   "name": "AppLovin MAX",
+   "aliases": [
+    "MAX"
+   ],
+   "maker": "AppLovin",
+   "field": "Ad mediation platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "waterfall",
+     "side": "publisher",
+     "name": "Pricing and ordering ad networks",
+     "steps": [
+      "Open the ad unit",
+      "Enter a price for each network",
+      "Networks are called from the highest price down",
+      "Set prices by country",
+      "Run bidding together with the waterfall"
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "id": "ab-test",
+     "side": "publisher",
+     "name": "Testing ad network setups",
+     "steps": [
+      "Copy the current setup into a test",
+      "Choose the share of users who get the test",
+      "Change networks or prices in the test only",
+      "Compare results",
+      "Keep the test or go back"
+     ],
+     "sources": [
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Create an ad unit",
+     "url": "https://support.applovin.com/en/max/max-dashboard/ad-units/create-an-ad-unit",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "A/B testing",
+     "url": "https://support.applovin.com/en/max/advanced-features/a-b-testing",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "admob",
+   "name": "AdMob",
+   "aliases": [
+    "Google AdMob",
+    "AdMob mediation"
+   ],
+   "maker": "Google",
+   "field": "Ad mediation platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "waterfall",
+     "side": "publisher",
+     "name": "Pricing and ordering ad networks",
+     "steps": [
+      "Create a mediation group for a format, app and country",
+      "Add waterfall ad sources",
+      "Set the eCPM that decides their order",
+      "Run bidding together with the waterfall"
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "id": "ab-test",
+     "side": "publisher",
+     "name": "Testing ad network setups",
+     "steps": [
+      "Copy the mediation group as variant B",
+      "Choose the share of users, up to half",
+      "Change ad sources or eCPM in variant B",
+      "Compare results",
+      "Keep A or apply B"
+     ],
+     "sources": [
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Guide to AdMob Mediation",
+     "url": "https://support.google.com/admob/answer/13420272?hl=en",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Use A/B testing in mediation",
+     "url": "https://support.google.com/admob/answer/9572326?hl=en",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "levelplay",
+   "name": "Unity LevelPlay",
+   "aliases": [
+    "LevelPlay",
+    "ironSource mediation"
+   ],
+   "maker": "Unity",
+   "field": "Ad mediation platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "waterfall",
+     "side": "publisher",
+     "name": "Pricing and ordering ad networks",
+     "steps": [
+      "Create groups of countries",
+      "Give each network instance a rate",
+      "Instances are ordered by rate",
+      "Set floor prices for bidders",
+      "Run bidding together with the waterfall"
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "id": "ab-test",
+     "side": "publisher",
+     "name": "Testing ad network setups",
+     "steps": [
+      "Start a test with groups A and B",
+      "Choose the traffic split",
+      "Change instances or rates in group B",
+      "Compare results",
+      "End the test with the winning group"
+     ],
+     "sources": [
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Mediation management",
+     "url": "https://docs.unity.com/en-us/grow/levelplay/platform/fundamentals/mediation-management",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "A/B test",
+     "url": "https://docs.unity.com/en-us/grow/levelplay/platform/fundamentals/ab-test",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "splunk",
+   "name": "Splunk",
+   "aliases": [
+    "Splunk Enterprise",
+    "Splunk Cloud"
+   ],
+   "maker": "Splunk",
+   "field": "Log analysis platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "log-search",
+     "side": "investigator",
+     "name": "Searching logs to investigate a problem",
+     "steps": [
+      "Choose a time range",
+      "Search by words and field values",
+      "Narrow the results",
+      "Count or group events by a field",
+      "Read the matching events"
+     ],
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Use the search language",
+     "url": "https://help.splunk.com/en/splunk-enterprise/search/search-tutorial/9.0/part-4-searching-the-tutorial-data/use-the-search-language",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "datadog",
+   "name": "Datadog",
+   "aliases": [
+    "Datadog Logs"
+   ],
+   "maker": "Datadog",
+   "field": "Log analysis and monitoring platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "log-search",
+     "side": "investigator",
+     "name": "Searching logs to investigate a problem",
+     "steps": [
+      "Choose a time range",
+      "Search by words and key:value pairs",
+      "Narrow the results",
+      "Count or group logs by a field",
+      "Read the matching logs"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Search Logs",
+     "url": "https://docs.datadoghq.com/logs/explorer/search/",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Grouping Logs Into Fields",
+     "url": "https://docs.datadoghq.com/logs/explorer/group/",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "elastic",
+   "name": "Elastic",
+   "aliases": [
+    "Kibana",
+    "Elasticsearch",
+    "ELK"
+   ],
+   "maker": "Elastic",
+   "field": "Log analysis and search platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "log-search",
+     "side": "investigator",
+     "name": "Searching logs to investigate a problem",
+     "steps": [
+      "Choose a time range",
+      "Search with a query in the Discover page",
+      "Filter by fields such as log level",
+      "Summarize the results",
+      "Open a log to see its fields"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Get started with Discover",
+     "url": "https://www.elastic.co/docs/explore-analyze/discover/discover-get-started",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Filter and aggregate logs",
+     "url": "https://www.elastic.co/docs/solutions/observability/logs/filter-aggregate-logs",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "tableau",
+   "name": "Tableau",
+   "aliases": [
+    "Tableau Server",
+    "Tableau Cloud",
+    "Tableau Desktop"
+   ],
+   "maker": "Salesforce",
+   "field": "Data visualization platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "use-dashboard",
+     "side": "dashboard user",
+     "name": "Using dashboards to investigate a question",
+     "steps": [
+      "Open a published dashboard",
+      "Filter it by date, region or category",
+      "Select points to look closer",
+      "View the data behind them"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "What can I do with a Tableau web view?",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/viewer_tut.htm",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "View Underlying Data",
+     "url": "https://help.tableau.com/current/pro/desktop/en-us/inspectdata_viewdata.htm",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "looker",
+   "name": "Looker",
+   "aliases": [
+    "Google Looker"
+   ],
+   "maker": "Google",
+   "field": "Data visualization platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "use-dashboard",
+     "side": "dashboard user",
+     "name": "Using dashboards to investigate a question",
+     "steps": [
+      "Open a dashboard",
+      "Change its filters",
+      "Click a data point to drill into it",
+      "Download the data"
+     ],
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Viewing dashboards",
+     "url": "https://docs.cloud.google.com/looker/docs/viewing-dashboards",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "power-bi",
+   "name": "Power BI",
+   "aliases": [
+    "PowerBI",
+    "Microsoft Power BI"
+   ],
+   "maker": "Microsoft",
+   "field": "Data visualization platform",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "use-dashboard",
+     "side": "dashboard user",
+     "name": "Using dashboards to investigate a question",
+     "steps": [
+      "Open a report in Reading view",
+      "Change the filters",
+      "Select a visual to highlight related data",
+      "Show a visual or a data point as a table"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Reading view",
+     "url": "https://learn.microsoft.com/en-us/power-bi/consumer/end-user-reading-view",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "Show data",
+     "url": "https://learn.microsoft.com/en-us/power-bi/consumer/end-user-show-data",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "charles",
+   "name": "Charles",
+   "aliases": [
+    "Charles Proxy"
+   ],
+   "maker": "XK72",
+   "field": "Web debugging proxy",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "inspect",
+     "side": "tester",
+     "name": "Inspecting an app's encrypted web traffic",
+     "steps": [
+      "Send the device's traffic through the proxy",
+      "Install and trust the proxy's certificate",
+      "Choose which hosts to decrypt",
+      "Read the requests and responses"
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "SSL Proxying",
+     "url": "https://www.charlesproxy.com/documentation/proxying/ssl-proxying/",
+     "type": "maker"
+    },
+    {
+     "id": "s2",
+     "title": "SSL Certificates",
+     "url": "https://www.charlesproxy.com/documentation/using-charles/ssl-certificates/",
+     "type": "maker"
+    }
+   ]
+  },
+  {
+   "id": "proxyman",
+   "name": "Proxyman",
+   "aliases": [],
+   "maker": "Proxyman",
+   "field": "Web debugging proxy",
+   "learned": "2026-12-31",
+   "tasks": [
+    {
+     "id": "inspect",
+     "side": "tester",
+     "name": "Inspecting an app's encrypted web traffic",
+     "steps": [
+      "Send the device's traffic through the proxy",
+      "Install and trust the proxy's certificate",
+      "Turn on SSL proxying for the domain",
+      "Make a request and read the traffic"
+     ],
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "iOS Device",
+     "url": "https://proxyman.com/docs/debug-devices/ios-device",
+     "type": "maker"
+    }
+   ]
+  }
+ ],
+ "comparisons": [
+  {
+   "id": "greenhouse--ashby",
+   "used": "greenhouse",
+   "used_task": "pipeline",
+   "target": "ashby",
+   "target_task": "pipeline",
+   "skill": "Interview stage and feedback management",
+   "verdict": "same",
+   "same": [
+    "Move a candidate to another stage from their profile",
+    "Schedule interviews",
+    "Collect and read interviewer feedback"
+   ],
+   "differs": [
+    "Greenhouse calls feedback forms scorecards",
+    "Setting up interview plans and permissions is a separate task in both"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "dynamics-wms--oracle-wms",
+   "used": "dynamics-wms",
+   "used_task": "count-review",
+   "target": "oracle-wms",
+   "target_task": "count-review",
+   "skill": "Cycle count variance review",
+   "verdict": "same",
+   "same": [
+    "Review items whose count differs from the record",
+    "Accept or reject the difference before stock is updated"
+   ],
+   "differs": [
+    "In Oracle, a rejected item creates a new count task",
+    "Setting up counting plans is a separate task in both"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "applovin-ads--amazon-dsp",
+   "used": "applovin-ads",
+   "used_task": "campaign",
+   "target": "amazon-dsp",
+   "target_task": "campaign",
+   "skill": "Ad campaign setup and changes on the buying side",
+   "verdict": "same",
+   "same": [
+    "Create a campaign and set its goal or bid",
+    "Choose where the ads run",
+    "Attach video and other ads",
+    "Change or pause it while it runs"
+   ],
+   "differs": [
+    "Settings sit on ad groups inside a campaign",
+    "Uses Amazon audiences and private deals, which would be new",
+    "AppLovin relies more on automatic optimization toward a goal"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "applovin-ads--dv360",
+   "used": "applovin-ads",
+   "used_task": "campaign",
+   "target": "dv360",
+   "target_task": "campaign",
+   "skill": "Ad campaign setup and changes on the buying side",
+   "verdict": "same",
+   "same": [
+    "Create a campaign and set its goal or bid",
+    "Choose where the ads run",
+    "Attach video and other ads",
+    "Change or pause it while it runs"
+   ],
+   "differs": [
+    "Work is split into insertion orders and line items",
+    "Choosing exchanges, deals and audiences by hand would be new",
+    "Ads need approval before they can run"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "applovin-ads--the-trade-desk",
+   "used": "applovin-ads",
+   "used_task": "campaign",
+   "target": "the-trade-desk",
+   "target_task": "campaign",
+   "skill": "Ad campaign setup and changes on the buying side",
+   "verdict": "same",
+   "same": [
+    "Create a campaign and set its goal or bid",
+    "Choose where the ads run",
+    "Attach video and other ads",
+    "Change or pause it while it runs"
+   ],
+   "differs": [
+    "Settings sit on ad groups inside a campaign",
+    "Bid factors, publisher lists and bought audience data would be new",
+    "Built for many channels, not mainly mobile apps"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "applovin-max--admob",
+   "used": "applovin-max",
+   "used_task": "waterfall",
+   "target": "admob",
+   "target_task": "waterfall",
+   "skill": "Ad waterfall pricing and network order",
+   "verdict": "same",
+   "same": [
+    "Give each network a price that sets its order",
+    "Use different setups by country",
+    "Run bidding and a waterfall together"
+   ],
+   "differs": [
+    "Setups are organized as mediation groups",
+    "AdMob can set the order itself from past results"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "applovin-max--levelplay",
+   "used": "applovin-max",
+   "used_task": "waterfall",
+   "target": "levelplay",
+   "target_task": "waterfall",
+   "skill": "Ad waterfall pricing and network order",
+   "verdict": "same",
+   "same": [
+    "Give each network a price that sets its order",
+    "Use different setups by country",
+    "Run bidding and a waterfall together"
+   ],
+   "differs": [
+    "Prices are rates on network instances, and can be overridden by group and country",
+    "Tiers can be sorted in different ways"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "applovin-max--admob--ab-test",
+   "used": "applovin-max",
+   "used_task": "ab-test",
+   "target": "admob",
+   "target_task": "ab-test",
+   "skill": "A/B testing ad network setups",
+   "verdict": "same",
+   "same": [
+    "Copy the current setup and change one version",
+    "Split users between the two",
+    "Compare results and keep the winner"
+   ],
+   "differs": [
+    "The variants and split cannot be changed once the test starts",
+    "The test version can get at most half of users"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "applovin-max--levelplay--ab-test",
+   "used": "applovin-max",
+   "used_task": "ab-test",
+   "target": "levelplay",
+   "target_task": "ab-test",
+   "skill": "A/B testing ad network setups",
+   "verdict": "same",
+   "same": [
+    "Copy the current setup and change one version",
+    "Split users between the two",
+    "Compare results and keep the winner"
+   ],
+   "differs": [
+    "The split can be changed during the test",
+    "Some changes, such as turning on a bidder, affect both groups"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "splunk--datadog",
+   "used": "splunk",
+   "used_task": "log-search",
+   "target": "datadog",
+   "target_task": "log-search",
+   "skill": "Log investigation",
+   "verdict": "same",
+   "same": [
+    "Set a time range",
+    "Filter by words and field values",
+    "Group and count to find a pattern",
+    "Open events to find the cause"
+   ],
+   "differs": [
+    "Uses its own key:value search. Splunk's query language does not carry over",
+    "Grouping works only on indexed logs"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "splunk--elastic",
+   "used": "splunk",
+   "used_task": "log-search",
+   "target": "elastic",
+   "target_task": "log-search",
+   "skill": "Log investigation",
+   "verdict": "same",
+   "same": [
+    "Set a time range",
+    "Filter by words and field values",
+    "Group and count to find a pattern",
+    "Open events to find the cause"
+   ],
+   "differs": [
+    "Uses KQL or ES|QL. Splunk's query language does not carry over",
+    "Data may need to be split into fields before it can be filtered"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "tableau--looker",
+   "used": "tableau",
+   "used_task": "use-dashboard",
+   "target": "looker",
+   "target_task": "use-dashboard",
+   "skill": "Investigating questions with dashboards",
+   "verdict": "same",
+   "same": [
+    "Open a dashboard someone else built",
+    "Filter it",
+    "Look closer at one point",
+    "See the data behind it"
+   ],
+   "differs": [
+    "Drilling opens a list of the records behind a number",
+    "Building dashboards, and Looker's modeling language, would be new"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "tableau--power-bi",
+   "used": "tableau",
+   "used_task": "use-dashboard",
+   "target": "power-bi",
+   "target_task": "use-dashboard",
+   "skill": "Investigating questions with dashboards",
+   "verdict": "same",
+   "same": [
+    "Open a dashboard someone else built",
+    "Filter it",
+    "Look closer at one point",
+    "See the data behind it"
+   ],
+   "differs": [
+    "Selecting one visual highlights the others on the page",
+    "Building reports, and Power BI's formula language, would be new"
+   ],
+   "learned": "2026-12-31"
+  },
+  {
+   "id": "charles--proxyman",
+   "used": "charles",
+   "used_task": "inspect",
+   "target": "proxyman",
+   "target_task": "inspect",
+   "skill": "Encrypted web traffic debugging",
+   "verdict": "same",
+   "same": [
+    "Route a device through the proxy",
+    "Install and trust its certificate",
+    "Turn on decryption for chosen hosts",
+    "Read requests and responses"
+   ],
+   "differs": [
+    "Menus and setup guides differ",
+    "Proxyman was checked for iPhone and iPad only"
+   ],
+   "learned": "2026-12-31"
+  }
+ ]
+}

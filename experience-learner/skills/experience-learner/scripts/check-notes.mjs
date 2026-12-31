@@ -1,10 +1,8 @@
 // Checks field notes and an experience map. Anything without real support is removed.
 // Command line: node check-notes.mjs notes.json [map.json experience.txt] [always|confirm]
-import { found, alwaysStep, STRICT } from './check.mjs';
+import { found, alwaysStep, numbers, CONTACT, STRICT } from './check.mjs';
 
 const list = v => Array.isArray(v) ? v : v == null || v === '' ? [] : [v];
-const numbers = s => (String(s ?? '').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, ''));
-const CONTACT = /[\w.+-]+@[\w-]+\.\w{2,}|\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|linkedin\.com\/in\//i;
 
 export function checkNote(n) {
   const problems = [];

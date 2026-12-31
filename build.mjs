@@ -1,4 +1,4 @@
-// Copies the rules, the check and the sample into the web page, and the check into the learner. Run: node build.mjs
+// Copies the rules, the check and the sample into the web page, and the check into the other two skills. Run: node build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const dir = './resume-skill-finder/skills/resume-skill-finder/';
@@ -10,5 +10,6 @@ const parts = {
 };
 const page = read('./web/template.html').replace(/\/\*(RULES|SAMPLE|CHECK)\*\//g, (_, k) => parts[k]);
 writeFileSync(new URL('./web/index.html', import.meta.url), page);
-writeFileSync(new URL('./experience-learner/skills/experience-learner/scripts/check.mjs', import.meta.url), read(dir + 'scripts/check.mjs'));
-console.log('Built web/index.html and the learner check');
+for (const skill of ['experience-learner', 'transferable-software'])
+  writeFileSync(new URL(`./${skill}/skills/${skill}/scripts/check.mjs`, import.meta.url), read(dir + 'scripts/check.mjs'));
+console.log('Built web/index.html and copied the check');

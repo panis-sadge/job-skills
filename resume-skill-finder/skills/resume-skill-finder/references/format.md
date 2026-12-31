@@ -18,9 +18,12 @@ For the job match, add:
     "priority": "must | preferred",
     "kind": "skill | tool | license | degree | years | level | management",
     "tools": ["for kind tool only: each tool name that would satisfy it"],
-    "match": "direct | implied | close | ask | none",
+    "match": "direct | implied | transfer | close | ask | none",
     "note": "for implied only: the field note id",
     "step": "for implied only: the step id in that note",
+    "transfer": "for transfer only: the comparison id",
+    "side": "for transfer only: the side of the product the evidence shows them working on",
+    "accepts_similar": "for transfer only: the posting's words that accept similar tools, or empty",
     "evidence": ["exact words from the experience"],
     "reason": "one short sentence on why this match was chosen",
     "shown_before": "clear | partly | no",
@@ -32,10 +35,12 @@ For the job match, add:
     "text": "the resume line",
     "evidence": ["exact words from the experience"]
   }],
-  "skills_list": [{"name": "skill as it should appear", "requirement": "the same name as above"}]
+  "skills_list": [{"name": "skill as it should appear", "requirement": "the same name as above"}],
+  "blocked": ["skills, tasks or products the person's limits rule out for transfers"]
 }
 ```
 
 - `shown_before` says how clearly the current resume shows the requirement. If there is no separate resume, judge the experience text itself.
-- Write a line for each direct, implied or close match that is not already `clear`. A line may also improve a clear one.
+- Write a line for each direct, implied, transfer or close match that is not already `clear`. A line may also improve a clear one.
 - Put only direct matches in `skills_list`.
+- For a transfer, the evidence must include the words that name the product the person used.

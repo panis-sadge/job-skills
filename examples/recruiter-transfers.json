@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "job": "Brightwater Clinics, Recruiting Coordinator",
+      "lines": [
+        "Move candidates through interview stages in Greenhouse for 12 open roles",
+        "chase interviewers for scorecards in Greenhouse"
+      ],
+      "side": "recruiter",
+      "transfer": "greenhouse--ashby",
+      "say": "Managed interview stages and interviewer feedback in Greenhouse, an applicant tracking system, for 12 open roles",
+      "letter": "I have not used Ashby, but I do the same interview stage and feedback work in Greenhouse every day."
+    }
+  ],
+  "blocked": [],
+  "not_checked": [
+    "Lever"
+  ]
+}

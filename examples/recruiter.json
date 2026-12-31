@@ -1,0 +1,66 @@
+{
+  "experience": "Brightwater Clinics, Recruiting Coordinator, May 2021 to Present\n- Move candidates through interview stages in Greenhouse for 12 open roles.\n- Schedule interviews and chase interviewers for scorecards in Greenhouse.\n- Post jobs and answer candidate questions.",
+  "job": "Recruiter, software company\nRequired: experience with Ashby or a similar applicant tracking system; interview scheduling\nPreferred: Workday",
+  "result": {
+    "job_title": "Recruiter",
+    "requirements": [
+      {
+        "name": "Ashby or a similar applicant tracking system",
+        "priority": "must",
+        "kind": "tool",
+        "tools": [
+          "Ashby"
+        ],
+        "match": "transfer",
+        "transfer": "greenhouse--ashby",
+        "side": "recruiter",
+        "accepts_similar": "or a similar applicant tracking system",
+        "evidence": [
+          "Move candidates through interview stages in Greenhouse"
+        ],
+        "reason": "Same task in a competing product",
+        "shown_before": "partly"
+      },
+      {
+        "name": "Interview scheduling",
+        "priority": "must",
+        "kind": "skill",
+        "match": "direct",
+        "evidence": [
+          "Schedule interviews"
+        ],
+        "reason": "Stated",
+        "shown_before": "clear"
+      },
+      {
+        "name": "Workday",
+        "priority": "preferred",
+        "kind": "tool",
+        "tools": [
+          "Workday"
+        ],
+        "match": "none",
+        "evidence": [],
+        "reason": "Not used, and does different work",
+        "shown_before": "no"
+      }
+    ],
+    "lines": [
+      {
+        "requirement": "Ashby or a similar applicant tracking system",
+        "job": "Brightwater Clinics",
+        "text": "Managed interview stages and interviewer feedback in Greenhouse, an applicant tracking system, for 12 open roles",
+        "evidence": [
+          "Move candidates through interview stages in Greenhouse for 12 open roles",
+          "chase interviewers for scorecards in Greenhouse"
+        ]
+      }
+    ],
+    "skills_list": [
+      {
+        "name": "Interview scheduling",
+        "requirement": "Interview scheduling"
+      }
+    ]
+  }
+}

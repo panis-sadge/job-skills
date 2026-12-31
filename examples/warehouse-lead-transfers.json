@@ -1,0 +1,18 @@
+{
+  "experience": "Northgate Foods, Warehouse Lead, 2020 to Present\n- Review cycle count differences in Dynamics 365 and accept or reject them.\n- Train new pickers.",
+  "map": {
+    "entries": [
+      {
+        "job": "Northgate Foods, Warehouse Lead",
+        "lines": [
+          "Review cycle count differences in Dynamics 365 and accept or reject them"
+        ],
+        "side": "warehouse staff",
+        "transfer": "dynamics-wms--oracle-wms",
+        "say": "Reviewed and resolved cycle count differences in Dynamics 365, a warehouse management system"
+      }
+    ],
+    "blocked": [],
+    "not_checked": []
+  }
+}
