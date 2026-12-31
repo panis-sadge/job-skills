@@ -64,3 +64,7 @@ The screening label (Strong, Good, Partial or Limited) is an estimate. Employers
 - `node build.mjs` also copies `check.mjs` into the other two skills. Edit it only in `resume-skill-finder`.
 
 The people in `examples/` are made up, and the field notes and comparisons there use real sources. Do not commit real resumes, maps or settings.
+
+## License
+
+MIT. See `LICENSE`. The people in `examples/` are made up.
